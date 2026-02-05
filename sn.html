@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supernova — The Next Era of Value Creation</title>
+  <meta name="description" content="Supernova is a force multiplier for modern private equity — board-level operator leverage via 5K+ exited founders." />
+  <style>
+    /* =========
+       Base
+    ========= */
+    :root{
+      --bg0:#06070b;
+      --bg1:#0a0c13;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.085);
+      --stroke: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --muted2: rgba(255,255,255,.58);
+      --gold: #d8b24c;
+      --gold2:#f2d27a;
+      --cyan:#62e6ff;
+      --mag:#c76bff;
+      --lime:#62ffb4;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(98,230,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 85% 10%, rgba(199,107,255,.18), transparent 60%),
+        radial-gradient(1200px 800px at 50% 115%, rgba(98,255,180,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+    .grid{display:grid; gap:18px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 16px;
+      border-radius:999px;
+      background: linear-gradient(135deg, rgba(216,178,76,.25), rgba(98,230,255,.14));
+      border:1px solid rgba(216,178,76,.35);
+      box-shadow: 0 10px 40px rgba(216,178,76,.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      font-weight:650;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(242,210,122,.65)}
+    .btn.ghost{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+      font-weight:600;
+      color: rgba(255,255,255,.86);
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.78);
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:99px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.25));
+      box-shadow:
+        0 0 0 3px rgba(255,255,255,.06),
+        0 0 24px rgba(98,230,255,.18);
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(520px 220px at 20% 0%, rgba(98,230,255,.14), transparent 60%),
+        radial-gradient(520px 220px at 90% 0%, rgba(199,107,255,.12), transparent 60%);
+      pointer-events:none;
+      filter: blur(2px);
+      opacity:.85;
+    }
+    .card > *{position:relative}
+    .subtle{
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+    }
+    .h2{
+      font-size: clamp(22px, 2.2vw, 30px);
+      margin:0 0 8px 0;
+      letter-spacing: .2px;
+    }
+    .kicker{
+      color: rgba(255,255,255,.72);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+    }
+    .muted{color:var(--muted)}
+    .muted2{color:var(--muted2)}
+    .gold{color: var(--gold2)}
+    .sep{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+      margin: 18px 0;
+    }
+
+    /* =========
+       Nav
+    ========= */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6,7,11,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .navbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 220px;
+    }
+    .brand img{
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 5px;
+    }
+    .brand strong{font-size:15px; letter-spacing:.2px}
+    .navlinks{
+      display:flex;
+      gap: 16px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .navlinks a{
+      font-size: 13px;
+      color: rgba(255,255,255,.72);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: .2s ease;
+    }
+    .navlinks a:hover{
+      color: rgba(255,255,255,.92);
+      border-color: rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .navcta{display:flex; gap:10px; align-items:center}
+
+    /* =========
+       Hero
+    ========= */
+    .hero{
+      padding: 42px 0 20px 0;
+      position:relative;
+    }
+    .hero .heroGrid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .headline{
+      font-size: clamp(34px, 4vw, 56px);
+      line-height: 1.02;
+      margin: 12px 0 10px 0;
+      letter-spacing: -0.02em;
+    }
+    .lead{
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(255,255,255,.74);
+      max-width: 60ch;
+      margin: 0;
+    }
+    .heroCard{
+      padding: 22px;
+    }
+    .heroRight{
+      padding: 22px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .glowLine{
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(98,230,255,0), rgba(98,230,255,.55), rgba(216,178,76,.55), rgba(199,107,255,.55), rgba(199,107,255,0));
+      opacity:.9;
+      border-radius: 99px;
+      filter: blur(.2px);
+    }
+    .heroStats{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .stat{
+      padding: 14px 14px 12px 14px;
+    }
+    .stat b{
+      display:block;
+      font-size: 18px;
+      letter-spacing:.2px;
+      margin-bottom:4px;
+    }
+    .stat span{
+      font-size: 12px;
+      color: rgba(255,255,255,.65);
+      letter-spacing:.12em;
+      text-transform: uppercase;
+    }
+
+    /* =========
+       Sections
+    ========= */
+    section{padding: 18px 0}
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .pad{padding: 20px}
+    .list{
+      margin: 12px 0 0 0;
+      padding: 0;
+      list-style: none;
+      display:grid;
+      gap: 10px;
+    }
+    .li{
+      display:flex; gap: 10px; align-items:flex-start;
+      padding: 12px 12px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+    }
+    .li .icon{
+      width: 28px; height: 28px; flex: 0 0 28px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(216,178,76,.30), rgba(98,230,255,.12) 50%, rgba(199,107,255,.10));
+      display:grid; place-items:center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      margin-top: 1px;
+    }
+    .li p{margin:0; color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.35}
+    .li p strong{color: rgba(255,255,255,.92)}
+
+    .table{
+      width:100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow:hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .table th, .table td{
+      padding: 13px 12px;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      vertical-align: top;
+    }
+    .table th{
+      text-align:left;
+      color: rgba(255,255,255,.75);
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      font-size: 11px;
+      background: rgba(255,255,255,.035);
+    }
+    .table tr:last-child td{border-bottom:none}
+    .hi{
+      background: linear-gradient(180deg, rgba(216,178,76,.18), rgba(98,230,255,.06));
+      border-left: 1px solid rgba(216,178,76,.35);
+      border-right: 1px solid rgba(216,178,76,.22);
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .step{
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .step b{
+      display:flex; align-items:center; gap:10px;
+      font-size: 13px;
+      letter-spacing:.2px;
+      margin-bottom: 6px;
+    }
+    .num{
+      width: 26px; height: 26px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.14);
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.84);
+      font-weight: 700;
+    }
+    .step p{margin:0; color: rgba(255,255,255,.70); font-size: 13px; line-height: 1.35}
+    .step::after{
+      content:"";
+      position:absolute;
+      inset:-40px -70px auto auto;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle at 30% 30%, rgba(98,230,255,.18), transparent 65%);
+      filter: blur(2px);
+      transform: rotate(20deg);
+      opacity:.8;
+    }
+
+    .cta{
+      padding: 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+    }
+    .cta h3{
+      margin:0;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .cta p{margin: 6px 0 0 0; color: rgba(255,255,255,.70); font-size: 13px}
+    footer{
+      padding: 26px 0 40px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+    }
+
+    /* =========
+       Cosmic background accent (SVG-ish)
+    ========= */
+    .stars{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.55;
+      mix-blend-mode: screen;
+      filter: blur(.2px);
+    }
+
+    /* =========
+       Responsive
+    ========= */
+    @media (max-width: 980px){
+      .hero .heroGrid{grid-template-columns: 1fr}
+      .steps{grid-template-columns: 1fr 1fr}
+      .heroStats{grid-template-columns: 1fr 1fr}
+      .navlinks{display:none}
+      .twoCol{grid-template-columns: 1fr}
+    }
+    @media (max-width: 520px){
+      .steps{grid-template-columns: 1fr}
+      .heroStats{grid-template-columns: 1fr}
+      .cta{flex-direction:column; align-items:flex-start}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top Nav -->
+  <div class="nav">
+    <div class="wrap">
+      <div class="navbar">
+        <div class="brand">
+          <!-- Replace filename as needed -->
+          <img src="supernova-logo.jpeg" alt="Supernova logo" />
+          <div>
+            <strong>Supernova</strong><br />
+            <span class="muted2" style="font-size:12px;">Force multiplier for modern PE</span>
+          </div>
+        </div>
+
+        <div class="navlinks">
+          <a href="#thesis">Thesis</a>
+          <a href="#snapshot">Snapshot</a>
+          <a href="#advantage">Unfair Advantage</a>
+          <a href="#nova">How NOVA Works</a>
+          <a href="#engagement">Engagement</a>
+        </div>
+
+        <div class="navcta">
+          <a class="btn ghost" href="#contact">Get the deck</a>
+          <a class="btn" href="#contact">Book a call →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <svg class="stars" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="rgba(98,230,255,.35)"/>
+          <stop offset=".45" stop-color="rgba(216,178,76,.26)"/>
+          <stop offset="1" stop-color="rgba(199,107,255,.35)"/>
+        </linearGradient>
+      </defs>
+      <!-- a few subtle “nebula” strokes -->
+      <path d="M-30,290 C120,210 170,360 320,280 C470,200 520,360 690,270 C830,190 890,320 1040,250"
+            fill="none" stroke="url(#g)" stroke-width="2" opacity=".55"/>
+      <path d="M-20,120 C150,60 190,170 340,120 C520,60 560,180 720,120 C870,70 920,140 1040,110"
+            fill="none" stroke="url(#g)" stroke-width="1.6" opacity=".35"/>
+      <!-- star dots -->
+      <g opacity=".45">
+        <circle cx="120" cy="70" r="1.4" fill="white"/>
+        <circle cx="240" cy="190" r="1.1" fill="white"/>
+        <circle cx="390" cy="90" r="1.2" fill="white"/>
+        <circle cx="560" cy="210" r="1.1" fill="white"/>
+        <circle cx="720" cy="70" r="1.3" fill="white"/>
+        <circle cx="880" cy="170" r="1.2" fill="white"/>
+      </g>
+    </svg>
+
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="card heroCard">
+          <div class="pill"><span class="dot"></span><span>THE NEXT ERA OF VALUE CREATION</span></div>
+          <h1 class="headline">
+            Supernova is a <span class="gold">force multiplier</span><br/>
+            for modern private equity.
+          </h1>
+          <p class="lead">
+            Board-level operator leverage for portfolio companies—via instant access to exited founders who’ve scaled
+            and exited from <span class="gold">~$10M to $10B+</span>. Not consulting. Not coaching. Execution-oriented expertise at speed.
+          </p>
+
+          <div class="heroStats" id="snapshot" style="margin-top:18px;">
+            <div class="subtle stat">
+              <b>12</b>
+              <span>Industries</span>
+            </div>
+            <div class="subtle stat">
+              <b>5,000+</b>
+              <span>Exited founders</span>
+            </div>
+            <div class="subtle stat">
+              <b>$200B+</b>
+              <span>Exit value</span>
+            </div>
+            <div class="subtle stat">
+              <b>$500B+</b>
+              <span>Enterprise value</span>
+            </div>
+          </div>
+
+          <div class="sep"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="#contact">Book 20 minutes →</a>
+            <a class="btn ghost" href="#advantage">See the difference</a>
+          </div>
+        </div>
+
+        <div class="card heroRight" id="thesis">
+          <div class="kicker">The market reality</div>
+          <div class="glowLine"></div>
+          <h2 class="h2" style="margin-top:10px;">The era of financial engineering is over.</h2>
+          <p class="muted" style="margin:0;">
+            High rates and tight margins mean alpha must be generated through <span class="gold">operations</span>—not just leverage.
+          </p>
+
+          <ul class="list" style="margin-top:14px;">
+            <li class="li">
+              <div class="icon" aria-hidden="true">↘︎</div>
+              <p><strong>Tightening margins</strong><br/><span class="muted2">Multiple expansion is no longer guaranteed.</span></p>
+            </li>
+            <li class="li">
+              <div class="icon" aria-hidden="true">⚡</div>
+              <p><strong>The talent gap</strong><br/><span class="muted2">Traditional support is often too slow and too theoretical.</span></p>
+            </li>
+            <li class="li">
+              <div class="icon" aria-hidden="true">◎</div>
+              <p><strong>The AI imperative</strong><br/><span class="muted2">Ports need modernization—but lack execution DNA.</span></p>
+            </li>
+          </ul>
+
+          <div class="sep"></div>
+          <div class="pill" style="justify-content:space-between; width:100%;">
+            <span>“Operational improvements are now the primary driver of PE returns.”</span>
+            <span class="muted2">— industry consensus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Unfair Advantage -->
+  <section id="advantage">
+    <div class="wrap">
+      <div class="twoCol">
+        <div class="card pad">
+          <div class="kicker">The difference</div>
+          <h2 class="h2">Your unfair advantage.</h2>
+          <p class="muted" style="margin:0;">
+            Supernova connects funds and portcos with operators who have done it before—faster, with authority, and outcomes over optics.
+          </p>
+
+          <div class="sep"></div>
+
+          <table class="table" role="table" aria-label="Comparison table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Consulting</th>
+                <th>Expert Networks</th>
+                <th class="hi">Supernova</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="muted">Talent source</span></td>
+                <td>Career consultants</td>
+                <td>Mid-level managers</td>
+                <td class="hi"><strong>Exited founders</strong></td>
+              </tr>
+              <tr>
+                <td><span class="muted">Focus</span></td>
+                <td>Strategy / theory</td>
+                <td>Information / insight</td>
+                <td class="hi"><strong>Execution / results</strong></td>
+              </tr>
+              <tr>
+                <td><span class="muted">Speed</span></td>
+                <td>Months</td>
+                <td>Hours</td>
+                <td class="hi"><strong>Hours → embedded</strong></td>
+              </tr>
+              <tr>
+                <td><span class="muted">Outcome</span></td>
+                <td>PPT deck</td>
+                <td>Transcript</td>
+                <td class="hi"><strong>EBITDA uplift</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card pad">
+          <div class="kicker">Why it works</div>
+          <h2 class="h2">Execution requires authority — not alignment workshops.</h2>
+          <p class="muted" style="margin:0;">
+            Traditional support models optimize for deliverables. Operators optimize for decisions, velocity, and measurable value creation.
+          </p>
+
+          <div class="sep"></div>
+
+          <div class="grid" style="grid-template-columns:1fr 1fr;">
+            <div class="subtle pad">
+              <div class="kicker" style="margin-bottom:8px;">Traditional</div>
+              <ul class="list" style="margin:0;">
+                <li class="li"><div class="icon">⌛</div><p><strong>Speed</strong><br/><span class="muted2">Diagnose 6–12 weeks; phased execution.</span></p></li>
+                <li class="li"><div class="icon">☰</div><p><strong>Authority</strong><br/><span class="muted2">Advisory only; committees + buy-in.</span></p></li>
+                <li class="li"><div class="icon">◌</div><p><strong>Accountability</strong><br/><span class="muted2">Diffuse ownership; engagement ends.</span></p></li>
+              </ul>
+            </div>
+            <div class="subtle pad" style="border-color: rgba(216,178,76,.28); background: linear-gradient(180deg, rgba(216,178,76,.10), rgba(255,255,255,.035));">
+              <div class="kicker" style="margin-bottom:8px;">Supernova</div>
+              <ul class="list" style="margin:0;">
+                <li class="li"><div class="icon">⚡</div><p><strong>Speed</strong><br/><span class="muted2">Immediate diagnosis; parallel execution; iterate daily.</span></p></li>
+                <li class="li"><div class="icon">⟐</div><p><strong>Authority</strong><br/><span class="muted2">Interim CRO/CTO/COO style control when needed.</span></p></li>
+                <li class="li"><div class="icon">✓</div><p><strong>Accountability</strong><br/><span class="muted2">Reputation at stake; direct intervention until results.</span></p></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sep"></div>
+          <div class="pill" style="width:100%; justify-content:space-between;">
+            <span><span class="gold">Time compression</span> → value creation</span>
+            <span class="muted2">Reduce uncertainty. Reduce risk.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOVA Engine -->
+  <section id="nova">
+    <div class="wrap">
+      <div class="card pad">
+        <div class="kicker">Matching at scale</div>
+        <h2 class="h2">NOVA diagnoses your challenges and matches the right operators—fast.</h2>
+        <p class="muted" style="margin:0; max-width: 85ch;">
+          A lightweight intake identifies portfolio priorities, then connects you with exited founders with exact-stage, exact-industry experience.
+        </p>
+
+        <div class="steps">
+          <div class="subtle step">
+            <b><span class="num">1</span> Apply</b>
+            <p>Share the portco context and the moments where mistakes are expensive.</p>
+          </div>
+          <div class="subtle step">
+            <b><span class="num">2</span> Scorecard</b>
+            <p>Rapid triage of gaps: leadership, GTM, ops, AI/data, unit economics.</p>
+          </div>
+          <div class="subtle step">
+            <b><span class="num">3</span> Priorities</b>
+            <p>Define the “value plan” and the few moves that matter this quarter.</p>
+          </div>
+          <div class="subtle step">
+            <b><span class="num">4</span> Schedule</b>
+            <p>Expert calls within hours; embed teams where execution is required.</p>
+          </div>
+          <div class="subtle step">
+            <b><span class="num">5</span> Match</b>
+            <p>Operators selected for stage + pattern recognition + execution track record.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where it delivers -->
+  <section>
+    <div class="wrap">
+      <div class="twoCol">
+        <div class="card pad">
+          <div class="kicker">Where Supernova delivers most value</div>
+          <h2 class="h2">Moments where mistakes are expensive & avoidable.</h2>
+
+          <div class="sep"></div>
+
+          <ul class="list">
+            <li class="li"><div class="icon">★</div><p><strong>Deal due diligence</strong><br/><span class="muted2">Operator-grade diligence on product, GTM, and execution risk.</span></p></li>
+            <li class="li"><div class="icon">★</div><p><strong>Post-acquisition stabilization</strong><br/><span class="muted2">Fast triage and leadership support in the first 30–90 days.</span></p></li>
+            <li class="li"><div class="icon">★</div><p><strong>Aggressive growth phases</strong><br/><span class="muted2">Scale playbooks; pricing, sales motion, hiring, systems.</span></p></li>
+            <li class="li"><div class="icon">★</div><p><strong>Exec team rebuilds</strong><br/><span class="muted2">Interim coverage and upgrades when the bar rises.</span></p></li>
+            <li class="li"><div class="icon">★</div><p><strong>Exit / recap / IPO prep</strong><br/><span class="muted2">Operational readiness and narrative support for outcomes.</span></p></li>
+          </ul>
+        </div>
+
+        <div class="card pad" id="engagement">
+          <div class="kicker">Flexible engagement</div>
+          <h2 class="h2">Choose the right level of intervention.</h2>
+          <p class="muted" style="margin:0;">
+            From rapid expert access to embedded tiger teams—aligned to urgency and outcome.
+          </p>
+
+          <div class="sep"></div>
+
+          <div class="grid" style="grid-template-columns:1fr; gap:12px;">
+            <div class="subtle pad">
+              <div class="pill"><span class="dot"></span><span><strong>Expert Access</strong> — pay-as-you-go or drawdown</span></div>
+              <p class="muted" style="margin:10px 0 0 0;">Fast calls for decision support, pattern recognition, and targeted problem solving.</p>
+            </div>
+
+            <div class="subtle pad" style="border-color: rgba(216,178,76,.28); background: linear-gradient(180deg, rgba(216,178,76,.10), rgba(255,255,255,.035));">
+              <div class="pill"><span class="dot"></span><span><strong>Tiger Teams</strong> — project-based execution</span></div>
+              <p class="muted" style="margin:10px 0 0 0;">Embedded operators to drive outcomes when time and risk are non-negotiable.</p>
+            </div>
+
+            <div class="subtle pad">
+              <div class="pill"><span class="dot"></span><span><strong>Fund Retainer</strong> — enterprise access</span></div>
+              <p class="muted" style="margin:10px 0 0 0;">Portfolio-wide coverage with preferred access, rapid matching, and continuity.</p>
+            </div>
+          </div>
+
+          <div class="sep"></div>
+          <div class="pill" style="width:100%; justify-content:space-between;">
+            <span><span class="gold">Outcomes over optics</span></span>
+            <span class="muted2">Board-level leverage, at speed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="card cta">
+        <div>
+          <h3>Want the full deck + a tailored angle for your fund?</h3>
+          <p>Share your portfolio themes and we’ll map where Supernova can compress time, reduce risk, and unlock value.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <!-- Replace with your preferred links -->
+          <a class="btn ghost" href="mailto:kyle@1supernova.com?subject=Supernova%20Intro">Email Kyle</a>
+          <a class="btn" href="mailto:kyle@1supernova.com?subject=Book%20a%20call%20-%20Supernova">Book a call →</a>
+        </div>
+      </div>
+
+      <footer>
+        <div class="sep"></div>
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>© <span id="y"></span> Supernova. All rights reserved.</div>
+          <div class="muted2">Confidential teaser — for discussion purposes.</div>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
